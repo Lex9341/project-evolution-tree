@@ -390,7 +390,7 @@ export const projects: Project[] = [
         added: ['Local timer with presets and custom duration', 'Focus/break cycles with useful-time separation', 'Local session history and statistics', 'Theme and language persistence', 'Sound, vibration and keep-screen-awake preferences'],
         fixed: [],
         planned: [],
-        commitUrl: 'https://github.com/Lex9341/flip-focus/commit/da53beb83f952abd9bdb44bb2f83430acadeb1e3',
+        commitUrl: 'https://github.com/Lex9341/flip-focus/commit/6e3fafb28bccf19da7a1ab4990fa6d41106c218e',
         notes: ['Initial public repository commit — v0.1 private beta scope.'],
       },
       {
