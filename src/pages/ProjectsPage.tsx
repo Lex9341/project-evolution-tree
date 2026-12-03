@@ -6,6 +6,8 @@ import { projects } from '../data/projects'
 import type { Project, VersionStatus } from '../data/projects'
 import { getProjectStats } from '../utils/projectStats'
 import { StatusBadge } from '../components/StatusBadge'
+import { ProjectCover } from '../components/ProjectCover'
+import { accentStyle } from '../utils/accent'
 
 const statusOptions: Array<VersionStatus | 'all'> = ['all', 'released', 'in-progress', 'planned']
 
@@ -45,10 +47,10 @@ export function ProjectsPage() {
           <Boxes size={16} />
           Project catalog
         </p>
-        <h1>Every project with status, stack, risk and next milestone.</h1>
+        <h1>Every project, with its status, stack and next milestone.</h1>
         <p>
-          A portfolio should not be just cards. It should explain what each product does, why it exists,
-          how mature it is, and where the next release is going.
+          What each product does, why it exists, how mature it is and where the next release is going.
+          Open any project to see its full version tree.
         </p>
       </header>
 
@@ -91,10 +93,15 @@ function ProjectCatalogCard({ project, index }: { project: Project; index: numbe
   return (
     <motion.article
       className="glass-panel catalog-card"
+      style={accentStyle(project)}
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.04, duration: 0.35 }}
     >
+      <Link className="catalog-cover-link" to={`/projects/${project.slug}`} tabIndex={-1} aria-hidden="true">
+        <ProjectCover project={project} eager={index < 2} />
+      </Link>
+
       <header>
         <div>
           <p className="panel-kicker">{project.category}</p>

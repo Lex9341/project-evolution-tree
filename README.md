@@ -24,9 +24,9 @@
 
 ## ✨ Features
 
-- **Command-center overview** with portfolio-wide stats, health and the latest releases.
+- **Featured work** with real cover images, plus portfolio-wide stats, health and the latest releases.
 - **Searchable catalog.** Filter by status (released, in progress, planned) or search by stack, feature or category.
-- **A page per project** with its problem, solution, core features, roadmap, risks and design rules.
+- **A page per project** with its cover, links, problem and solution, a **screenshot gallery with a lightbox**, core features, roadmap, risks and design rules.
 - **Interactive version tree.** Major versions form the trunk, minor versions branch off it and patches become sub-branches. Click a node to open a drawer with its details.
 - **Global roadmap board** and a chronological release feed.
 - **Animated background**, motion transitions and a dark developer-grade theme.
@@ -41,9 +41,11 @@
 
 ## 📸 Screenshots
 
-| Project catalog | Version tree |
+| Featured work | Project catalog |
 |---|---|
-| ![Projects](docs/screenshots/projects.png) | ![Project tree](docs/screenshots/project-tree.png) |
+| ![Featured](docs/screenshots/featured.png) | ![Projects](docs/screenshots/projects.png) |
+
+![Project page](docs/screenshots/project-page.png)
 
 ## 🗺 Routes
 
@@ -67,7 +69,7 @@ npm run build     # type-check + production build in dist/
 
 ## ✍️ Adding a project
 
-All content is in [`src/data/projects.ts`](src/data/projects.ts). Add a project with its versions, and the catalog, tree, roadmap and stats update on their own.
+All content is in [`src/data/projects.ts`](src/data/projects.ts). Add a project with its versions, an `accent` color and optional `cover` / `screenshots` (images go in `public/media/<slug>/`), and the catalog, tree, roadmap and stats update on their own. Projects without a cover get a generated one in their accent color.
 
 ```
 src/

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { DashboardPanels } from '../components/DashboardPanels'
+import { FeaturedProjects } from '../components/FeaturedProjects'
 import { Hero } from '../components/Hero'
 import { ProjectTree } from '../components/ProjectTree'
 import { VersionCard } from '../components/VersionCard'
@@ -10,7 +11,11 @@ import { findVersion } from '../utils/projectStats'
 
 export function HomePage() {
   const initialSelection = useMemo(
-    () => ({ projectId: projects[0].id, versionId: projects[0].versions[0].id }),
+    () => {
+      // Start on the newest version that is actually being worked on or shipped, not the oldest one.
+      const current = [...projects[0].versions].reverse().find((version) => version.status !== 'planned')
+      return { projectId: projects[0].id, versionId: (current ?? projects[0].versions[0]).id }
+    },
     [],
   )
   const [selected, setSelected] = useState(initialSelection)
@@ -25,6 +30,9 @@ export function HomePage() {
   return (
     <>
       <Hero />
+      <div id="featured">
+        <FeaturedProjects projects={projects} />
+      </div>
       <DashboardPanels projects={projects} />
       <motion.section
         id="projects"

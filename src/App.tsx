@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import { AnimatedBackground } from './components/AnimatedBackground'
 import { AppNavigation } from './components/AppNavigation'
+import { SiteFooter } from './components/SiteFooter'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { ProjectPage } from './pages/ProjectPage'
@@ -20,6 +21,7 @@ function App() {
         <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      <SiteFooter />
     </main>
   )
 }

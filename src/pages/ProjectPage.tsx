@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Boxes, CheckCircle2, ShieldAlert, Target } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Boxes, CheckCircle2, Code, FileText, ShieldAlert, Target } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { ProjectVersionTreeCanvas } from '../components/ProjectVersionTreeCanvas'
+import { ProjectCover } from '../components/ProjectCover'
+import { accentStyle } from '../utils/accent'
+import { ProjectGallery } from '../components/ProjectGallery'
 import { StatusBadge } from '../components/StatusBadge'
 import { VersionDetailsDrawer } from '../components/VersionDetailsDrawer'
 import { projects } from '../data/projects'
@@ -27,23 +30,44 @@ export function ProjectPage() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.55, ease: 'easeOut' }}
     >
-      <header className="tree-page-header">
-        <Link className="back-link" to="/">
+      <header className="tree-page-header project-hero" style={accentStyle(project)}>
+        <Link className="back-link" to="/projects">
           <ArrowLeft size={18} />
-          Back to projects
+          All projects
         </Link>
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <p className="panel-kicker">Project version system</p>
-          <h1>{project.name}</h1>
-          <p>{project.tagline}</p>
-        </motion.div>
+        <div className="project-hero-grid">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <p className="panel-kicker">{project.category}</p>
+            <h1>{project.name}</h1>
+            <p className="project-hero-tagline">{project.tagline}</p>
+            {project.links && project.links.length > 0 && (
+              <div className="project-links">
+                {project.links.map((link) => (
+                  <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className={`project-link ${link.kind}`}>
+                    {link.kind === 'github' ? <Code size={17} /> : link.kind === 'docs' ? <FileText size={17} /> : <ArrowUpRight size={17} />}
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <ProjectCover project={project} className="hero-cover" eager />
+          </motion.div>
+        </div>
       </header>
 
       <ProjectCommandDock project={project} />
+
+      <ProjectGallery project={project} />
 
       <ProjectVersionTreeCanvas
         drawerOpen={Boolean(selectedVersion)}
